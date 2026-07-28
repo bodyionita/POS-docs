@@ -11,6 +11,11 @@ available, self-hosting Postgres was reconsidered.
 Keep Supabase (managed Postgres + pgvector, HNSW/cosine), accessed via `asyncpg` with
 plain SQL (no ORM). Embedding dimension fixed at 1536 (`text-embedding-3-small`).
 
+> **Extended by [ADR-065](065-supabase-data-api-off-deny-all-rls.md) (2026-07-28):** "accessed via
+> `asyncpg`" is exhaustive — the Supabase **Data API (PostgREST) is not an architectural surface**,
+> and `public` is locked deny-all against it. Read ADR-065 before touching grants, RLS, or anything
+> that would expose a table to the API roles.
+
 ## Consequences
 - ✅ Zero RAM footprint on the 4GB VPS; managed backups exactly where non-rebuildable
   operational state lives; one database for vectors + relational.

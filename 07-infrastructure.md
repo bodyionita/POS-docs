@@ -43,7 +43,12 @@ Obsidian references removed — renames land with M3. 1.2 = M2 Accept `ollama-in
   `tls` directive, no ACME; cert+key delivered by CI ([ADR-017](adr/017-tls-cloudflare-origin-ca.md)).
   Origin needs **:443 only** (no :80). Cloudflare Access = optional future second wall.
 - **Database:** Supabase (managed Postgres + pgvector) — zero RAM cost on the VPS,
-  managed backups ([ADR-002](adr/002-supabase-pgvector-for-index.md)).
+  managed backups ([ADR-002](adr/002-supabase-pgvector-for-index.md)). The **Data API
+  (PostgREST) is not an architectural surface**: `public` is **deny-all** — RLS on every table
+  with zero policies, `anon`/`authenticated` grants and default privileges revoked
+  ([ADR-065](adr/065-supabase-data-api-off-deny-all-rls.md), migration `023`). The server
+  reaches Postgres directly as the owner role (`BYPASSRLS`), so it is unaffected. The advisor's
+  24 × INFO `rls_enabled_no_policy` is the **expected steady state**, not a backlog item.
 
 ## Topology on the VPS (Docker Compose)
 
